@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-165556-F7E3-oeis-a049473-kimberling-rounded-half-root-two-difference",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$ and let $a(n)$ be the nearest integer to $n/\\sqrt{2}$, as in OEIS A049473. Write $d(n)=a(n+1)-a(n)$. For $k\\in\\mathbb{N}_0$ define the two shifted Beatty sequences\n$$\n\\ell(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)\\sqrt{2}\\right\\rfloor\n\\qquad\nu(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)(2+\\sqrt{2})\\right\\rfloor\n$$\n\nThe sequences $\\ell$ and $u$ are OEIS A001953 and A001954, respectively.\n\nShow that for every $n\\in\\mathbb{N}_0$, $d(n)\\in\\{0,1\\}$. Show that $d(n)=0$ if and only if $n=u(k)$ for some $k\\in\\mathbb{N}_0$, and that $d(n)=1$ if and only if $n=\\ell(k)$ for some $k\\in\\mathbb{N}_0$.",
+          "title": "Kimberling’s conjecture on the differences of OEIS A049473",
+          "value": "The two formulas specify exactly where the nearest-integer sequence repeats and where it increases by one."
+        },
+        "zh": {
+          "statement": "令 $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$，并令 $a(n)$ 为离 $n/\\sqrt{2}$ 最近的整数，即 OEIS A049473 的第 $n$ 项。记 $d(n)=a(n+1)-a(n)$。对 $k\\in\\mathbb{N}_0$，定义两个移位贝蒂数列\n$$\n\\ell(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)\\sqrt{2}\\right\\rfloor\n\\qquad\nu(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)(2+\\sqrt{2})\\right\\rfloor\n$$\n\n数列 $\\ell$ 和 $u$ 分别是 OEIS A001953 和 A001954。\n\n证明对每个 $n\\in\\mathbb{N}_0$，都有 $d(n)\\in\\{0,1\\}$。证明 $d(n)=0$ 当且仅当存在 $k\\in\\mathbb{N}_0$ 使 $n=u(k)$，并且 $d(n)=1$ 当且仅当存在 $k\\in\\mathbb{N}_0$ 使 $n=\\ell(k)$。",
+          "title": "Kimberling 关于 OEIS A049473 差分的猜想",
+          "value": "这两个取整公式精确给出相邻两项在哪些下标相等，以及后一项在哪些下标比前一项大一。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A049473, COMMENTS, second comment (Clark Kimberling, 5 October 2014), the clause beginning “and the difference sequence of A049473”. See the entry name and OFFSET for the rounding sequence and its zero-based indexing.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling posed the difference characterization in his 2014 comment. The cited Trureturing theorem proves its full range and both position equivalences at every nonnegative index.",
+        "revision": "9e54f71a9c387f3577a9bba546b715483fda168d",
+        "sha256": "5938ac59fa5bbe4d7517a4a1b4ba29d1aa955331a59332243c535ae581396679"
+      },
+      "state": "preparing",
+      "target_digest": "89f8a2bf21d98a55fcc31ad0adab5aa66fbaa6c5fac86f7d9c10af4f99457d0f"
+    }
+  }
 }
