@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first index the argument is zero and the nearest integer is zero. The next index rounds to one.",
+      "clause": "rounding",
+      "conclusion": "The local function a computes exactly the OEIS rounding sequence used for both adjacent terms in each conclusion.",
+      "definitions": "The archived A049473 name gives nearest integer to n divided by the positive square root of two. Lean casts n to real before division and returns an integer from round.",
+      "dependencies": "The correspondence uses Mathlib real square root, real division and integer-valued rounding, with no external sequence supplied as a parameter.",
+      "hypotheses": "At zero the argument is zero. At a positive index it is irrational by irrationality of the square root of two, so a midpoint between consecutive integers cannot occur.",
+      "nonvacuity": "The rounded term is defined at every natural index, including each successor used in the adjacent difference.",
+      "quantifiers": "The definition supplies one integer for each natural index, and the universal quantifier later ranges over that same domain.",
+      "scope_and_credit": "OEIS credits N. J. A. Sloane for the sequence entry and names Clark Kimberling as the author of the dated conjecture comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index zero the terms are a(1) and a(0), in that order, giving the initial difference one.",
+      "clause": "adjacent-difference",
+      "conclusion": "The identical forward difference appears in the two cases of the range and on the left of each positional equivalence.",
+      "definitions": "The abbreviation d(n) means a(n+1) minus a(n). The Lean conjunction repeats that expression on the left of every relevant equality.",
+      "dependencies": "The expressions use natural successor and integer subtraction with the rounded sequence defined immediately above them.",
+      "hypotheses": "Both terms have integer values by the definition of a, and the frozen assumptions explicitly prescribe integer subtraction.",
+      "nonvacuity": "Every n has a successor in the domain of a, so the difference is meaningful at the initial index and all subsequent indices.",
+      "quantifiers": "For each natural n, the formula compares the two terms at n and its successor. The position assigned to the difference is n.",
+      "scope_and_credit": "This forward difference expresses the difference sequence in the second A049473 comment of 5 October 2014.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to zero the floor argument is the square root of two divided by two, giving zero.",
+      "clause": "lower-floor",
+      "conclusion": "The formula defines the image which supplies exactly the one positions in the subsequent equivalence.",
+      "definitions": "A001953 gives the integer floor of the product of k plus one half and the positive square root of two. This is the expression in lower.",
+      "dependencies": "Integer floor is applied once to the full real product. The half shift is applied to k before multiplication.",
+      "hypotheses": "Lean casts k to real before adding the real half and taking the product. The floor takes values in the integers.",
+      "nonvacuity": "The index zero gives a concrete lower value and a valid witness for the difference at position zero.",
+      "quantifiers": "The quantification in the manuscript gives the lower sequence at each natural k, and the Lean function takes exactly that natural argument.",
+      "scope_and_credit": "The A049473 comment links A001953 second. Its linked entry name supplies the lower formula and the word respectively assigns it to one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k equal to zero the floor argument is one plus the square root of two divided by two, giving one.",
+      "clause": "upper-floor",
+      "conclusion": "The formula defines the image which supplies exactly the zero positions in the subsequent equivalence.",
+      "definitions": "A001954 gives the integer floor of k plus one half multiplied by the whole sum two plus the square root of two. This is the expression in upper.",
+      "dependencies": "Integer floor covers the product including the parenthesized two plus the square root of two.",
+      "hypotheses": "Lean casts k to real and uses real addition and multiplication inside the integer floor.",
+      "nonvacuity": "The index zero gives a concrete upper value and a valid witness for the difference at position one.",
+      "quantifiers": "The quantification in the manuscript gives the upper sequence at each natural k, and the Lean function takes exactly that natural argument.",
+      "scope_and_credit": "The A049473 comment links A001954 first. Its linked entry name supplies the upper formula and the word respectively assigns it to zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is in both index domains and the two sample positions at zero and one already lie in the integer comparison domain.",
+      "clause": "index-and-values",
+      "conclusion": "Lean takes the difference in integers and casts a natural position to integer only to compare with the floor values.",
+      "definitions": "The manuscript identifies the natural domain as zero together with all positive integers. Each of the three defined sequences takes integer values.",
+      "dependencies": "The types distinguish real calculations before round or floor, integer values after those operations and natural indices throughout.",
+      "hypotheses": "The first component of OFFSET 0,4 in A049473 is zero and the two linked floor formulas give the shifted sequences with natural indexing.",
+      "nonvacuity": "The natural domains contain zero and every successor, and the proposition quantifies over them directly without a separate premise.",
+      "quantifiers": "The outer binder ranges over all natural n, and the floor definitions and position witnesses use independent natural indices k.",
+      "scope_and_credit": "The zero-based domain follows the A049473 entry and its initial data. The positive-index condition governs the separate tail inequality in the comment.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two differences are one and zero from the initial OEIS terms zero, one, one, so each value occurs.",
+      "clause": "binary-range",
+      "conclusion": "Membership of an integer in the set consisting of zero and one is exactly the Lean disjunction equating the difference to zero or one.",
+      "definitions": "The integer difference is the next rounded term minus the current rounded term. The two literals are integers in both sides of the correspondence.",
+      "dependencies": "The range conjunct uses only a, natural successor, integer subtraction and the two integer equalities joined by disjunction.",
+      "hypotheses": "The floor sequences enter the later two conjuncts. The range itself presupposes only the given rounded sequence and its adjacent terms.",
+      "nonvacuity": "Each natural index has a well-defined difference. For example, the two alternatives are respectively witnessed at indices one and zero.",
+      "quantifiers": "Every natural n is covered by the outer quantifier. No upper cutoff or restriction to positive n appears for the difference clause.",
+      "scope_and_credit": "The range formalizes Kimberling’s words consists solely of 0’s and 1 in the dated comment and belongs to the positional characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the initial adjacent terms are both one and u(0) equals one, giving the first witness.",
+      "clause": "zero-positions",
+      "conclusion": "The Lean iff asserts both that each zero difference gives an upper witness and that each upper value has zero difference.",
+      "definitions": "The symbol u denotes A001954 and evaluates to the floor of the product of k plus one half with two plus the square root of two.",
+      "dependencies": "The equivalence uses the locally defined a and upper, natural indices, integer differences and the cast of n to integer.",
+      "hypotheses": "The position n is compared with the integer floor after the natural-to-integer cast. Zero-difference positions have no positive-index premise.",
+      "nonvacuity": "The zero branch occurs at position one. Its concrete witness k equal to zero is admitted by the existential binder.",
+      "quantifiers": "For every outer natural n there is an equivalence with existence of some natural k. The witness is local to this right-hand side.",
+      "scope_and_credit": "The first sequence named in the source after the values zero and one is A001954, so respectively assigns the upper image to the zeros.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to zero the first two terms give difference one and the lower value at k equal to zero is zero.",
+      "clause": "one-positions",
+      "conclusion": "The Lean iff asserts both that each one difference gives a lower witness and that each lower value has one difference.",
+      "definitions": "The symbol ell denotes A001953 and evaluates to the floor of k plus one half multiplied by the positive square root of two.",
+      "dependencies": "The equivalence uses the locally defined a and lower, the integer interpretation of the difference and the natural-to-integer cast.",
+      "hypotheses": "The position n is cast to the integers for equality with lower k. Both the difference at zero and the witness k equal to zero are allowed.",
+      "nonvacuity": "The one branch already occurs at the initial position, with the first lower index furnishing an actual witness.",
+      "quantifiers": "For every outer natural n the lower-position statement uses existence of a natural k inside the equivalence, with a fresh binder.",
+      "scope_and_credit": "The second sequence named in the dated comment after the values zero and one is A001953, so respectively assigns the lower image to the ones.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae76955ba399685cf9f606d0d7d2f582a6fb55d3b4f37ebe3d1528f4d9fc912d",
+  "repository": "lean4human/L4H-20261210-165556-F7E3-oeis-a049473-kimberling-rounded-half-root-two-difference",
+  "reviewer_operation": "site-review-czy3l08moLj-RFwauprDHtiqiwpp1LzcwcLdMN3HV_w",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "OEIS A049473 gives the nearest-integer sequence in its entry name and the first index zero in OFFSET. Its second COMMENTS entry, signed Clark Kimberling and dated 5 October 2014, specifies the full adjacent-difference range and assigns A001954 and A001953 respectively to the zeros and ones. The two linked entry names give the exact floor formulas. The frozen manuscript states the zero-based domains, the integer difference, and both exact position sets. The Lean conjunction states all three obligations for every natural index. The reciprocal-cube tail inequalities earlier in that same comment are an independent conjectural clause with a positive index bound. The 2003 comment states a floor identity and a result about its parameter equation. The frozen target covers the complete 2014 difference clause.",
+  "source_digest": "5938ac59fa5bbe4d7517a4a1b4ba29d1aa955331a59332243c535ae581396679",
+  "target_id": "proposition"
+}
