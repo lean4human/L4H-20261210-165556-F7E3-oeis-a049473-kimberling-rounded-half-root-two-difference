@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$ and let $a(n)$ be the nearest integer to $n/\\sqrt{2}$, as in OEIS A049473.",
+      "id": "rounding",
+      "lean_fragment": "let a : ℕ → ℤ := fun n => round ((n : ℝ) / Real.sqrt 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $d(n)=a(n+1)-a(n)$. For $k\\in\\mathbb{N}_0$ define the two shifted Beatty sequences",
+      "id": "adjacent-difference",
+      "lean_fragment": "(a (n + 1) - a n = 0 ∨ a (n + 1) - a n = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\ell(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)\\sqrt{2}\\right\\rfloor",
+      "id": "lower-floor",
+      "lean_fragment": "let lower : ℕ → ℤ := fun k => ⌊((k : ℝ) + 1 / 2) * Real.sqrt 2⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)(2+\\sqrt{2})\\right\\rfloor",
+      "id": "upper-floor",
+      "lean_fragment": "let upper : ℕ → ℤ := fun k => ⌊((k : ℝ) + 1 / 2) * (2 + Real.sqrt 2)⌋",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "All indices start at $0$. Adjacent differences are taken in $\\mathbb{Z}$.",
+      "id": "index-and-values",
+      "lean_fragment": "  let a : ℕ → ℤ := fun n => round ((n : ℝ) / Real.sqrt 2)\n  let lower : ℕ → ℤ := fun k => ⌊((k : ℝ) + 1 / 2) * Real.sqrt 2⌋\n  let upper : ℕ → ℤ := fun k => ⌊((k : ℝ) + 1 / 2) * (2 + Real.sqrt 2)⌋\n  ∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every $n\\in\\mathbb{N}_0$, $d(n)\\in\\{0,1\\}$.",
+      "id": "binary-range",
+      "lean_fragment": "  ∀ n : ℕ,\n    (a (n + 1) - a n = 0 ∨ a (n + 1) - a n = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $d(n)=0$ if and only if $n=u(k)$ for some $k\\in\\mathbb{N}_0$",
+      "id": "zero-positions",
+      "lean_fragment": "(a (n + 1) - a n = 0 ↔ ∃ k : ℕ, (n : ℤ) = upper k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $d(n)=1$ if and only if $n=\\ell(k)$ for some $k\\in\\mathbb{N}_0$.",
+      "id": "one-positions",
+      "lean_fragment": "(a (n + 1) - a n = 1 ↔ ∃ k : ℕ, (n : ℤ) = lower k) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9e54f71a9c387f3577a9bba546b715483fda168d",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition records the full binary range of the forward differences and an equivalence for each of the two position sets, over all natural indices.",
+      "credit": "Clark Kimberling proposed the characterization in the 5 October 2014 comment on the A049473 entry credited to N. J. A. Sloane. Trureturing contributors supplied the cited formal proof.",
+      "motivation": "The rounding sequence A049473 sometimes repeats and sometimes advances by one. The conjecture asks for exact formulas for the indices in each case.",
+      "statement": "Let $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$ and let $a(n)$ be the nearest integer to $n/\\sqrt{2}$, as in OEIS A049473. Write $d(n)=a(n+1)-a(n)$. For $k\\in\\mathbb{N}_0$ define the two shifted Beatty sequences\n$$\n\\ell(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)\\sqrt{2}\\right\\rfloor\n\\qquad\nu(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)(2+\\sqrt{2})\\right\\rfloor\n$$\n\nThe sequences $\\ell$ and $u$ are OEIS A001953 and A001954, respectively.\n\nShow that for every $n\\in\\mathbb{N}_0$, $d(n)\\in\\{0,1\\}$. Show that $d(n)=0$ if and only if $n=u(k)$ for some $k\\in\\mathbb{N}_0$, and that $d(n)=1$ if and only if $n=\\ell(k)$ for some $k\\in\\mathbb{N}_0$.",
+      "title": "Kimberling’s conjecture on the differences of OEIS A049473"
+    },
+    "zh": {
+      "contribution": "Lean 命题给出所有非负下标的整数差分取值范围，以及差分分别等于零和一的位置充要条件。",
+      "credit": "N. J. A. Sloane 为 A049473 条目的署名作者。Clark Kimberling 在 2014 年 10 月 5 日的评论中提出猜想，引用的形式化证明由 Trureturing 贡献者完成。",
+      "motivation": "OEIS A049473 由最接近指定实数的整数组成。猜想要求用两个移位贝蒂数列准确刻画相邻两项相同和增加一的位置。",
+      "statement": "令 $\\mathbb{N}_0=\\{0,1,2,\\ldots\\}$，并令 $a(n)$ 为离 $n/\\sqrt{2}$ 最近的整数，即 OEIS A049473 的第 $n$ 项。记 $d(n)=a(n+1)-a(n)$。对 $k\\in\\mathbb{N}_0$，定义两个移位贝蒂数列\n$$\n\\ell(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)\\sqrt{2}\\right\\rfloor\n\\qquad\nu(k)=\\left\\lfloor\\left(k+\\tfrac12\\right)(2+\\sqrt{2})\\right\\rfloor\n$$\n\n数列 $\\ell$ 和 $u$ 分别是 OEIS A001953 和 A001954。\n\n证明对每个 $n\\in\\mathbb{N}_0$，都有 $d(n)\\in\\{0,1\\}$。证明 $d(n)=0$ 当且仅当存在 $k\\in\\mathbb{N}_0$ 使 $n=u(k)$，并且 $d(n)=1$ 当且仅当存在 $k\\in\\mathbb{N}_0$ 使 $n=\\ell(k)$。",
+      "title": "Kimberling 关于 OEIS A049473 差分的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-165556-F7E3-oeis-a049473-kimberling-rounded-half-root-two-difference",
+  "review_scope": {
+    "boundary_cases": "The entry starts at zero. The first differences are one at zero and zero at one, corresponding to lower(0) and upper(0). A positive n divided by the square root of two cannot be a half-integer, and n equal to zero gives zero exactly.",
+    "correspondence": {
+      "conclusion": "At every natural n the difference is zero or one. Its zero positions are precisely the A001954 image, and its one positions are precisely the A001953 image.",
+      "correspondence": "The Lean functions a, lower and upper are the three formulas. A disjunction represents the binary range. The two iff expressions compare n as an integer to a floor value at a natural witness.",
+      "definitions": "A049473 rounds the real quotient n by the square root of two. A001953 and A001954 take integer floors after the real half shift and multiplication by the square root of two and its sum with two, respectively.",
+      "hypotheses": "The index n and any witness index k range over the nonnegative integers. Adjacent subtraction is in the integers and the definitions are fixed throughout.",
+      "reviewer": "site-review-czy3l08moLj-RFwauprDHtiqiwpp1LzcwcLdMN3HV_w",
+      "scope": "The target is the full difference clause in Kimberling’s 2014 comment. The preceding positive-index reciprocal-cube tail squeeze is a separate subquestion at the same source locator.",
+      "source_statement": "OEIS A049473, COMMENTS, second comment dated 5 October 2014, the clause beginning “and the difference sequence of A049473”. The sequence name and OFFSET give the rounding formula and starting index."
+    },
+    "dependencies": "The frozen proposition uses Mathlib.NumberTheory.Real.Irrational for the real arithmetic environment. The pinned Trureturing declaration has the three identical function bodies and the identical quantified conjunction.",
+    "domains": "Indices have type Nat including zero, intermediate computations have type Real, and rounded terms, floor values and differences have type Int.",
+    "nonvacuity": "All natural n are covered directly, and the first two positions exhibit both alternatives with natural witnesses. All three sequence definitions apply throughout their domains.",
+    "preparer": "site-publication-9e54f71a9c387f3577a9bba546b715483fda168d",
+    "reviewer": "site-review-czy3l08moLj-RFwauprDHtiqiwpp1LzcwcLdMN3HV_w",
+    "source_sha256": "5938ac59fa5bbe4d7517a4a1b4ba29d1aa955331a59332243c535ae581396679",
+    "target_digest": "89f8a2bf21d98a55fcc31ad0adab5aa66fbaa6c5fac86f7d9c10af4f99457d0f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A049473, COMMENTS, second comment (Clark Kimberling, 5 October 2014), the clause beginning “and the difference sequence of A049473”. See the entry name and OFFSET for the rounding sequence and its zero-based indexing.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling posed the difference characterization in his 2014 comment. The cited Trureturing theorem proves its full range and both position equivalences at every nonnegative index.",
+    "revision": "9e54f71a9c387f3577a9bba546b715483fda168d",
+    "sha256": "5938ac59fa5bbe4d7517a4a1b4ba29d1aa955331a59332243c535ae581396679"
+  },
+  "source_digest": "5938ac59fa5bbe4d7517a4a1b4ba29d1aa955331a59332243c535ae581396679",
+  "sources": {
+    "README.md": {
+      "sha256": "5938ac59fa5bbe4d7517a4a1b4ba29d1aa955331a59332243c535ae581396679"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Real.Irrational\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℤ := fun n => round ((n : ℝ) / Real.sqrt 2)\n  let lower : ℕ → ℤ := fun k => ⌊((k : ℝ) + 1 / 2) * Real.sqrt 2⌋\n  let upper : ℕ → ℤ := fun k => ⌊((k : ℝ) + 1 / 2) * (2 + Real.sqrt 2)⌋\n  ∀ n : ℕ,\n    (a (n + 1) - a n = 0 ∨ a (n + 1) - a n = 1) ∧\n    (a (n + 1) - a n = 1 ↔ ∃ k : ℕ, (n : ℤ) = lower k) ∧\n    (a (n + 1) - a n = 0 ↔ ∃ k : ℕ, (n : ℤ) = upper k)\n",
+    "state": "preparing",
+    "target_digest": "89f8a2bf21d98a55fcc31ad0adab5aa66fbaa6c5fac86f7d9c10af4f99457d0f"
+  },
+  "target_id": "proposition"
+}

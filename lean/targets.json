@@ -24,6 +24,30 @@
           "value": "这两个取整公式精确给出相邻两项在哪些下标相等，以及后一项在哪些下标比前一项大一。"
         }
       },
+      "review": {
+        "boundary_cases": "The entry starts at zero. The first differences are one at zero and zero at one, corresponding to lower(0) and upper(0). A positive n divided by the square root of two cannot be a half-integer, and n equal to zero gives zero exactly.",
+        "correspondence": {
+          "conclusion": "At every natural n the difference is zero or one. Its zero positions are precisely the A001954 image, and its one positions are precisely the A001953 image.",
+          "correspondence": "The Lean functions a, lower and upper are the three formulas. A disjunction represents the binary range. The two iff expressions compare n as an integer to a floor value at a natural witness.",
+          "definitions": "A049473 rounds the real quotient n by the square root of two. A001953 and A001954 take integer floors after the real half shift and multiplication by the square root of two and its sum with two, respectively.",
+          "hypotheses": "The index n and any witness index k range over the nonnegative integers. Adjacent subtraction is in the integers and the definitions are fixed throughout.",
+          "reviewer": "site-review-czy3l08moLj-RFwauprDHtiqiwpp1LzcwcLdMN3HV_w",
+          "scope": "The target is the full difference clause in Kimberling’s 2014 comment. The preceding positive-index reciprocal-cube tail squeeze is a separate subquestion at the same source locator.",
+          "source_statement": "OEIS A049473, COMMENTS, second comment dated 5 October 2014, the clause beginning “and the difference sequence of A049473”. The sequence name and OFFSET give the rounding formula and starting index."
+        },
+        "dependencies": "The frozen proposition uses Mathlib.NumberTheory.Real.Irrational for the real arithmetic environment. The pinned Trureturing declaration has the three identical function bodies and the identical quantified conjunction.",
+        "domains": "Indices have type Nat including zero, intermediate computations have type Real, and rounded terms, floor values and differences have type Int.",
+        "evidence": {
+          "audit_sha256": "7a6ae399a6d070dc03eb7e590188e870edd61f7c94af94651d470e7933489cc7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae76955ba399685cf9f606d0d7d2f582a6fb55d3b4f37ebe3d1528f4d9fc912d"
+        },
+        "nonvacuity": "All natural n are covered directly, and the first two positions exhibit both alternatives with natural witnesses. All three sequence definitions apply throughout their domains.",
+        "preparer": "site-publication-9e54f71a9c387f3577a9bba546b715483fda168d",
+        "reviewer": "site-review-czy3l08moLj-RFwauprDHtiqiwpp1LzcwcLdMN3HV_w",
+        "source_sha256": "5938ac59fa5bbe4d7517a4a1b4ba29d1aa955331a59332243c535ae581396679",
+        "target_digest": "89f8a2bf21d98a55fcc31ad0adab5aa66fbaa6c5fac86f7d9c10af4f99457d0f"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "9e54f71a9c387f3577a9bba546b715483fda168d",
         "sha256": "5938ac59fa5bbe4d7517a4a1b4ba29d1aa955331a59332243c535ae581396679"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "89f8a2bf21d98a55fcc31ad0adab5aa66fbaa6c5fac86f7d9c10af4f99457d0f"
     }
   }
